@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Health Check Sync</string>
+    <string name="tab_home">Stato</string>
+    <string name="tab_log">Registro</string>
+    <string name="tab_settings">Impostazioni</string>
+    <string name="btn_close">Chiudi</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="btn_continue">Continua</string>
+    <string name="btn_grant">Consenti accesso</string>
+
+    <string name="onb_title">I tuoi dati sanitari vanno solo al tuo server</string>
+    <string name="onb_lead">Health Check Sync legge i dati di Health Connect e li invia all’app Health Check sulla tua Nextcloud.</string>
+    <string name="onb_1">Niente va a noi o a terzi: nessun account, nessuna analisi, nessuna pubblicità. L’unico server con cui l’app parla è quello che colleghi.</string>
+    <string name="onb_2">Si sincronizza da sola ogni poche ore, in background. Puoi anche toccare “Sincronizza ora”.</string>
+    <string name="onb_3">L’app legge soltanto. Non scrive mai in Health Connect. Scegli tu quali tipi di dati può vedere.</string>
+    <string name="set_privacy">Informativa sulla privacy</string>
+    <string name="privacy_title">Informativa sulla privacy</string>
+    <string name="privacy_body">Health Check Sync legge i tipi di dati di Health Connect che consenti (passi, distanza, calorie attive, piani, frequenza cardiaca, frequenza a riposo, variabilità cardiaca, ossigeno nel sangue, VO2 max, peso, grasso corporeo, pressione, glicemia, sonno e allenamenti) e li invia via HTTPS alla Nextcloud che hai collegato, e a nessun altro indirizzo.\n\nL’app non ha analisi, tracciamento, pubblicità né un server dello sviluppatore. Il token di accesso è salvato cifrato su questo telefono. Cronologia e impostazioni restano su questo telefono. Puoi smettere in qualsiasi momento: rimuovi il collegamento nelle impostazioni, revoca i permessi in Health Connect o disinstalla l’app.\n\nCiò che la tua Nextcloud fa dei dati dipende dal tuo server e dall’app Health Check. Questa app non fornisce consigli medici.</string>
+
+    <string name="pair_title">Collegati alla tua Nextcloud</string>
+    <string name="pair_intro">In Nextcloud apri Health Check → Dati → Sincronizzazione Android e crea un codice di abbinamento. Poi scansionalo qui.</string>
+    <string name="btn_scan">Scansiona il codice QR</string>
+    <string name="pair_or">oppure incolla il link di abbinamento, o inserisci indirizzo del server e token</string>
+    <string name="pair_link_label">Link di abbinamento o indirizzo del server</string>
+    <string name="pair_token_label">Token di accesso (hc_…)</string>
+    <string name="pair_scan_hint">Inquadra il codice QR in Health Check → Dati → Sincronizzazione Android</string>
+    <string name="btn_connect">Collega</string>
+    <string name="pair_testing">Verifica della connessione…</string>
+    <string name="pair_ok">Collegato. La prima sincronizzazione parte ora.</string>
+    <string name="pair_ok_user">Collegato come %1$s. La prima sincronizzazione parte ora.</string>
+    <string name="cam_needed">La fotocamera serve solo a leggere il codice QR di abbinamento.</string>
+    <string name="cam_denied">Accesso alla fotocamera negato. Puoi incollare il link di abbinamento o inserire server e token.</string>
+    <string name="set_unsafe">Consenti LAN non sicura (http)</string>
+    <string name="set_unsafe_note">Solo per una Nextcloud nella rete di casa senza HTTPS. Chiunque sia in quella rete potrebbe leggere i dati in transito. Nel dubbio lascia disattivato.</string>
+    <string name="pr_not_a_link">Questo non è un link di abbinamento di Health Check.</string>
+    <string name="pr_missing_server">Manca l’indirizzo del server.</string>
+    <string name="pr_missing_token">Manca il token di accesso.</string>
+    <string name="pr_bad_token">Il token non sembra corretto. Inizia con “hc_” e si copia da Health Check → Dati → Sincronizzazione Android.</string>
+    <string name="pr_bad_server">L’indirizzo del server non è valido. Esempio: https://cloud.example.org</string>
+    <string name="pr_insecure">Sono ammessi solo indirizzi HTTPS. Per una rete di casa senza HTTPS attiva prima “Consenti LAN non sicura”.</string>
+
+    <string name="status_never">Non ancora sincronizzato</string>
+    <string name="status_syncing">Sincronizzazione…</string>
+    <string name="status_queued">Avvio…</string>
+    <string name="status_error">Ultima sincronizzazione non riuscita</string>
+    <string name="status_rows">%1$d righe inviate</string>
+    <string name="status_last">Ultima sincronizzazione: %1$s</string>
+    <string name="status_next">Prossima sincronizzazione verso %1$s</string>
+    <string name="status_next_unknown">Prossima sincronizzazione: dopo la prima esecuzione</string>
+    <string name="status_total">%1$d righe inviate in totale</string>
+    <string name="ring_desc">Stato della sincronizzazione: %1$s</string>
+    <string name="btn_sync_now">Sincronizza ora</string>
+    <string name="fresh_title">Dato più recente per tipo</string>
+    <string name="fresh_none">ancora nulla inviato</string>
+
+    <string name="hc_unavailable_title">Health Connect non è disponibile</string>
+    <string name="hc_unavailable_body">Questo telefono non supporta Health Connect (serve Android 9 o successivo e il produttore deve fornirlo).</string>
+    <string name="hc_update_title">Health Connect richiede un aggiornamento</string>
+    <string name="hc_update_body_14">Da Android 14 Health Connect fa parte del sistema. Apri le sue impostazioni e installa gli aggiornamenti di sistema o di Google Play in sospeso.</string>
+    <string name="hc_update_body_old">Su Android 13 e precedenti installa o aggiorna l’app “Health Connect by Android” da Google Play.</string>
+    <string name="btn_open_hc_settings">Apri Health Connect</string>
+    <string name="btn_open_play">Apri Google Play</string>
+    <string name="perm_title">Consenti l’accesso a Health Connect</string>
+    <string name="perm_body">Health Check Sync ha bisogno dell’accesso in lettura a questi tipi di dati:</string>
+    <string name="perm_bg_title">Consenti la lettura in background</string>
+    <string name="perm_bg_body">Senza questo permesso la sincronizzazione automatica non può leggere Health Connect quando l’app è chiusa. Tocca sotto e consenti “Accesso ai dati in background”.</string>
+    <string name="batt_title">Mantieni attiva la sincronizzazione</string>
+    <string name="batt_body">Alcuni telefoni fermano le app in background. Se nel registro non compaiono più sincronizzazioni, imposta il consumo batteria di questa app su “Senza limitazioni”.</string>
+    <string name="btn_battery_settings">Impostazioni app</string>
+
+    <string name="log_title">Registro sincronizzazioni</string>
+    <string name="btn_clear_log">Svuota</string>
+    <string name="log_empty">Nessuna sincronizzazione.</string>
+    <string name="log_manual">manuale</string>
+    <string name="log_periodic">automatica</string>
+    <string name="log_ok">%1$d righe in %2$d richieste, %3$.1f s</string>
+
+    <string name="set_server">Server: %1$s</string>
+    <string name="set_interval">Sincronizza ogni</string>
+    <string name="set_hours">%1$d h</string>
+    <string name="set_backfill">La prima sincronizzazione risale a</string>
+    <string name="set_days">%1$d giorni</string>
+    <string name="set_backfill_note">Vale per la prima sincronizzazione dopo l’abbinamento. Il server accetta al massimo 45 giorni; i dati più vecchi arrivano dal file di esportazione di Health Connect.</string>
+    <string name="set_wifi">Solo Wi-Fi</string>
+    <string name="set_battery">Solo se la batteria non è scarica</string>
+    <string name="set_metrics">Tipi di dati da inviare</string>
+    <string name="set_unpair">Scollega e dimentica il token</string>
+    <string name="set_about">Versione %1$s · nessuna analisi · AGPL-3.0-or-later</string>
+    <string name="unpair_title">Scollegare questo telefono?</string>
+    <string name="unpair_body">Il token viene cancellato dal telefono e la sincronizzazione automatica si ferma. Puoi revocare il token anche in Nextcloud. I dati già inviati restano sul tuo server.</string>
+    <string name="btn_unpair">Scollega</string>
+
+    <string name="m_steps">Passi</string>
+    <string name="m_distance">Distanza</string>
+    <string name="m_kcal">Calorie attive</string>
+    <string name="m_floors">Piani saliti</string>
+    <string name="m_hr">Frequenza cardiaca</string>
+    <string name="m_rhr">Frequenza a riposo</string>
+    <string name="m_hrv">Variabilità cardiaca</string>
+    <string name="m_spo2">Ossigeno nel sangue</string>
+    <string name="m_vo2">VO₂ max</string>
+    <string name="m_weight">Peso</string>
+    <string name="m_fat">Grasso corporeo</string>
+    <string name="m_bp">Pressione arteriosa</string>
+    <string name="m_glucose">Glicemia</string>
+    <string name="m_sleep">Sonno</string>
+    <string name="m_workouts">Allenamenti</string>
+
+    <string name="err_not_paired">Questo telefono non è ancora abbinato. Apri le impostazioni e abbinalo alla tua Nextcloud.</string>
+    <string name="err_hc_unavailable">Health Connect manca o richiede un aggiornamento.</string>
+    <string name="err_no_permission">Manca l’accesso a Health Connect. Apri la scheda Stato e tocca “Consenti accesso”.</string>
+    <string name="err_no_bg_permission">Health Connect non ha consentito la lettura in background. Apri l’app una volta e consenti “Accesso ai dati in background”.</string>
+    <string name="err_network">Nessuna connessione al tuo server. Riproverà automaticamente.</string>
+    <string name="err_tls">La connessione sicura non è riuscita (certificato o HTTPS). Controlla indirizzo e certificato del server.</string>
+    <string name="err_unauthorized">Il server non accetta più il token. Crea un nuovo codice di abbinamento in Nextcloud e abbina di nuovo.</string>
+    <string name="err_disabled">L’amministratore ha disattivato gli invii per questo account, oppure la sincronizzazione Android è disattivata in Health Check.</string>
+    <string name="err_too_large">I dati erano troppo grandi per il server. L’app li divide e riprova.</string>
+    <string name="err_rate_limited">Il server ha chiesto di rallentare. L’app riproverà più tardi.</string>
+    <string name="err_server">Il server ha avuto un problema. L’app riproverà più tardi.</string>
+    <string name="err_bad_payload">Il server ha rifiutato il formato dei dati. Aggiorna Health Check e questa app.</string>
+    <string name="err_unsupported">Il server non capisce questa versione del protocollo. Aggiorna Health Check su Nextcloud.</string>
+    <string name="err_unsafe_url">Questo indirizzo non è consentito: si accetta solo HTTPS. Nelle impostazioni puoi consentire una LAN non sicura.</string>
+    <string name="err_other">Qualcosa è andato storto in modo inatteso.</string>
+</resources>
