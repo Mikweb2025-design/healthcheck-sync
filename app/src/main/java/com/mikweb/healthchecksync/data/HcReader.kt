@@ -60,10 +60,10 @@ class HcReader(context: Context, private val client: HealthConnectClient) {
         val days = ArrayList<DayValue>()
         var d = SyncData()
 
-        if (Metric.STEPS in metrics) d = d.copy(steps = hourly(w, StepsRecord.COUNT_TOTAL) { it.toDouble() })
-        if (Metric.DISTANCE in metrics) d = d.copy(distanceM = hourly(w, DistanceRecord.DISTANCE_TOTAL) { it.inMeters })
-        if (Metric.ACTIVE_KCAL in metrics) d = d.copy(activeKcal = hourly(w, ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL) { it.inKilocalories })
-        if (Metric.FLOORS in metrics) d = d.copy(floors = hourly(w, FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL) { it })
+        if (Metric.STEPS in metrics) d = d.copy(steps = hourly(w, StepsRecord.COUNT_TOTAL, { it.toDouble() }) { readAll<StepsRecord>(range).map { RawAmount(it.startTime, it.endTime, it.metadata.dataOrigin.packageName, it.count.toDouble()) } })
+        if (Metric.DISTANCE in metrics) d = d.copy(distanceM = hourly(w, DistanceRecord.DISTANCE_TOTAL, { it.inMeters }) { readAll<DistanceRecord>(range).map { RawAmount(it.startTime, it.endTime, it.metadata.dataOrigin.packageName, it.distance.inMeters) } })
+        if (Metric.ACTIVE_KCAL in metrics) d = d.copy(activeKcal = hourly(w, ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL, { it.inKilocalories }) { readAll<ActiveCaloriesBurnedRecord>(range).map { RawAmount(it.startTime, it.endTime, it.metadata.dataOrigin.packageName, it.energy.inKilocalories) } })
+        if (Metric.FLOORS in metrics) d = d.copy(floors = hourly(w, FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL, { it }) { readAll<FloorsClimbedRecord>(range).map { RawAmount(it.startTime, it.endTime, it.metadata.dataOrigin.packageName, it.floors) } })
 
         if (Metric.HEART_RATE in metrics) {
             val raw = ArrayList<HrSample>()
@@ -103,16 +103,22 @@ class HcReader(context: Context, private val client: HealthConnectClient) {
     }
 
     /** One bucket per hour from Health Connect's own aggregation (it already de-duplicates apps and watches). */
-    private suspend fun <T : Any> hourly(w: Window, metric: androidx.health.connect.client.aggregate.AggregateMetric<T>, conv: (T) -> Double): List<HourBucket> {
+    private suspend fun <T : Any> hourly(
+        w: Window, metric: androidx.health.connect.client.aggregate.AggregateMetric<T>, conv: (T) -> Double,
+        raw: suspend () -> List<RawAmount>,
+    ): List<HourBucket> {
         val start = w.since.atZone(zone).truncatedTo(ChronoUnit.HOURS).toInstant()
         val res = client.aggregateGroupByDuration(
             AggregateGroupByDurationRequest(setOf(metric), TimeRangeFilter.between(start, w.until), Duration.ofHours(1)),
         )
-        return res.mapNotNull { g ->
+        val out = res.mapNotNull { g ->
             val v = g.result[metric] ?: return@mapNotNull null
             val x = conv(v)
             if (x <= 0.0) null else HourBucket(g.startTime, g.zoneOffset, x)
         }
+        if (out.isNotEmpty()) return out
+        // aggregation empty: either really no data, or the writing app is not in Health Connect's priority list
+        return HourFallback.buckets(raw(), zone)
     }
 
     private fun <R : Any> perDay(

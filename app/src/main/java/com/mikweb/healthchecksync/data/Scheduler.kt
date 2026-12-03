@@ -16,7 +16,8 @@ object Scheduler {
     private const val PERIODIC = "hc-periodic"
     private const val MANUAL = "hc-manual"
 
-    fun schedule(ctx: Context, s: PrefsState) {
+    /** [replace] true after a settings change (restarts the timer); false at app start (keeps the running schedule). */
+    fun schedule(ctx: Context, s: PrefsState, replace: Boolean = true) {
         val wm = WorkManager.getInstance(ctx)
         if (!s.paired) { wm.cancelUniqueWork(PERIODIC); return }
         val c = Constraints.Builder()
@@ -25,10 +26,11 @@ object Scheduler {
             .build()
         val req = PeriodicWorkRequestBuilder<SyncWorker>(s.intervalHours.toLong().coerceAtLeast(1), TimeUnit.HOURS)
             .setConstraints(c)
+            .setInitialDelay(s.intervalHours.toLong().coerceAtLeast(1), TimeUnit.HOURS) // the first run is the manual one after pairing
             .setInputData(workDataOf("trigger" to "periodic"))
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
             .build()
-        wm.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.UPDATE, req)
+        wm.enqueueUniquePeriodicWork(PERIODIC, if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP, req)
     }
 
     fun syncNow(ctx: Context) {

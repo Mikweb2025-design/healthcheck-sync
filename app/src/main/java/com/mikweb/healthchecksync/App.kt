@@ -8,6 +8,6 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         val p = Prefs.get(this)
-        Scheduler.schedule(this, p.state.value)
+        Scheduler.schedule(this, p.state.value, replace = false)
     }
 }

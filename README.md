@@ -16,12 +16,22 @@ Why an app: Health Connect's scheduled export only goes to Google Drive or Dropb
 
 | What | State |
 |---|---|
-| Unit tests (payload mapper, cursor planner, chunking, pairing parser, error mapping): 28 tests | pass (`./gradlew testDebugUnitTest`) |
+| Unit tests (payload mapper, cursor planner, chunking, pairing parser, error mapping): 31 tests | pass (`./gradlew testDebugUnitTest`) |
 | Debug and signed release build | build, release APK signature verified with `apksigner` |
-| Run on an emulator (Android 15, arm64, Google APIs image) | see "Emulator smoke test" below |
+| Run on an emulator (Android 15, arm64, Google APIs image, built-in Health Connect) | done, see "Emulator smoke test" |
 | Run on a **real phone** with real Health Connect data | **not done** |
 | Background sync reliability on manufacturer-restricted phones (Xiaomi, Huawei, Samsung battery savers...) | **not verified** |
 | Health Connect permission dialog on real devices | **not verified** |
+
+## Emulator smoke test (what was actually run)
+
+Android 15 arm64 emulator with the Health Connect module, debug build, `tools/mock_server.py` (validates every payload against the contract) on the host, reached at `http://10.0.2.2:18099`. Synthetic records were written with a debug-only helper (`app/src/debug`, not part of the release APK) and read permissions were granted with `adb shell pm grant`.
+
+* Verified: onboarding, pairing by link with ping test, first sync with all types present in the records (steps, distance, active calories, heart rate, sleep with stages, blood pressure, glucose, weight, resting HR, workout), payload accepted by the contract validator, home ring / log / settings, error path when the server is down (plain-language message), light and dark mode, user agent `HealthCheckSync/0.1.0`.
+* Finding: on the emulator Health Connect's own aggregation returned nothing for data written by an app that is not in its priority list. The app now falls back to summing the raw records per hour (one source per hour). On a real phone the aggregate path is normally the one used.
+* **Not verified**: QR scanning (no camera feed), the Health Connect permission dialog (permissions were granted by `adb`), WorkManager periodic runs over hours, battery-saver behaviour, real devices, a real Nextcloud server.
+
+Screenshots in `docs/screenshots/` are real emulator captures with synthetic data.
 
 ## Install (sideload)
 
@@ -66,7 +76,7 @@ export ANDROID_HOME=/path/to/android-sdk   # platform 36, build-tools 35/36, JDK
 ./gradlew assembleRelease          # signed only if ~/.android-keys/healthcheck-sync.properties exists
 ```
 
-Signing keys are never in this repository. `tools/mock_server.py` is a stdlib-only mock of the ingest endpoint that validates payloads against the contract (use `http://10.0.2.2:8099` from the emulator with the debug build).
+Signing keys are never in this repository. `tools/mock_server.py` is a stdlib-only mock of the ingest endpoint that validates payloads against the contract (use `http://10.0.2.2:18099` from the emulator with the debug build).
 
 ## Privacy in one paragraph
 

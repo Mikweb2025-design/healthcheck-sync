@@ -49,7 +49,7 @@ private fun Root(vm: AppViewModel) {
         }
     }
     // the link is consumed once the pair screen got it
-    LaunchedEffect(pending) { if (pending != null && st.paired) vm.consumePendingLink() }
+    LaunchedEffect(pending, st.paired) { if (pending != null && st.paired) vm.consumePendingLink() }
 }
 
 @Composable

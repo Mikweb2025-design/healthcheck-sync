@@ -2,7 +2,7 @@
 """Tiny mock of the Health Check ingest endpoint for testing the app without a Nextcloud.
 
 Validates every POST body against docs/android-sync-contract.md (payload v1) and prints a summary.
-Usage: tools/mock_server.py [--port 8099] [--token hc_<...>]
+Usage: tools/mock_server.py [--port 18099] [--token hc_<...>]
 Emulator reaches the host at http://10.0.2.2:<port> (the debug build allows that host over http).
 Stdlib only. Not for production.
 """
@@ -109,7 +109,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8099); ap.add_argument("--token", default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=18099); ap.add_argument("--token", default=None)
     a = ap.parse_args(); H.token = a.token
     print(f"mock ingest on :{a.port}", flush=True)
     HTTPServer(("0.0.0.0", a.port), H).serve_forever()

@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
@@ -23,6 +24,7 @@ sealed class SyncStatus {
 data class SyncResult(val ok: Boolean, val rows: Int, val chunks: Int, val code: SyncErrorCode?, val detail: String)
 
 object SyncEngine {
+    private val lock = kotlinx.coroutines.sync.Mutex() // one sync at a time (manual + periodic could overlap)
     private val _status = MutableStateFlow<SyncStatus>(SyncStatus.Idle)
     val status: StateFlow<SyncStatus> = _status
     fun markQueued() { if (_status.value is SyncStatus.Idle) _status.value = SyncStatus.Queued }
@@ -35,7 +37,9 @@ object SyncEngine {
     )
 
     /** Runs one full sync. Never throws; the cursor advances only for windows the server accepted. */
-    suspend fun run(ctx: Context, trigger: String): SyncResult = withContext(Dispatchers.IO) {
+    suspend fun run(ctx: Context, trigger: String): SyncResult = lock.withLock { runLocked(ctx, trigger) }
+
+    private suspend fun runLocked(ctx: Context, trigger: String): SyncResult = withContext(Dispatchers.IO) {
         val prefs = Prefs.get(ctx)
         val t0 = System.currentTimeMillis()
         var rows = 0
