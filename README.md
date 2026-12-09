@@ -19,6 +19,7 @@ Why an app: Health Connect's scheduled export only goes to Google Drive or Dropb
 | Unit tests (payload mapper, cursor planner, chunking, pairing parser, error mapping): 31 tests | pass (`./gradlew testDebugUnitTest`) |
 | Debug and signed release build | build, release APK signature verified with `apksigner` |
 | Run on an emulator (Android 15, arm64, Google APIs image, built-in Health Connect) | done, see "Emulator smoke test" |
+| Full loop against a **real Nextcloud 35** with Health Check 0.7.0 (emulator, debug build, synthetic data): pairing link, first sync, idempotent re-sync, stale alert reset, revoked/rotated token, "disabled" answer | done 2026-12-09, no contract mismatch found in the app |
 | Run on a **real phone** with real Health Connect data | **not done** |
 | Background sync reliability on manufacturer-restricted phones (Xiaomi, Huawei, Samsung battery savers...) | **not verified** |
 | Health Connect permission dialog on real devices | **not verified** |
@@ -29,6 +30,7 @@ Android 15 arm64 emulator with the Health Connect module, debug build, `tools/mo
 
 * Verified: onboarding, pairing by link with ping test, first sync with all types present in the records (steps, distance, active calories, heart rate, sleep with stages, blood pressure, glucose, weight, resting HR, workout), payload accepted by the contract validator, home ring / log / settings, error path when the server is down (plain-language message), light and dark mode, user agent `HealthCheckSync/0.1.0`.
 * Finding: on the emulator Health Connect's own aggregation returned nothing for data written by an app that is not in its priority list. The app now falls back to summing the raw records per hour (one source per hour). On a real phone the aggregate path is normally the one used.
+* Also verified against a real Nextcloud 35 (Docker) running Health Check 0.7.0 at `http://10.0.2.2:8112`: 942 raw rows stored for two seeded days, per-day values match the seeded records (steps, distance, kcal, heart rate, sleep stages, blood pressure, glucose, weight, resting HR, workout), a second "Sync now" stored 0 new rows, a rotated or revoked token shows "The server does not accept the token any more", the admin switching pushes off shows "The administrator turned off pushes". Local day boundaries (23:00 / 00:00 at +01:00) land on the right day.
 * **Not verified**: QR scanning (no camera feed), the Health Connect permission dialog (permissions were granted by `adb`), WorkManager periodic runs over hours, battery-saver behaviour, real devices, a real Nextcloud server.
 
 Screenshots in `docs/screenshots/` are real emulator captures with synthetic data.
