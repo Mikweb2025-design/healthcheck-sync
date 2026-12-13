@@ -24,6 +24,7 @@ data class SleepSeg(val start: Instant, val startOffset: ZoneOffset, val end: In
 data class BpSample(val time: Instant, val offset: ZoneOffset, val sys: Double, val dia: Double)
 data class GlucoseSample(val time: Instant, val offset: ZoneOffset, val mgdl: Double, val meal: String?)
 data class WeightSample(val time: Instant, val offset: ZoneOffset, val kg: Double)
+data class SpO2Sample(val time: Instant, val offset: ZoneOffset, val percentage: Double)
 data class WorkoutItem(
     val start: Instant, val startOffset: ZoneOffset, val end: Instant, val endOffset: ZoneOffset,
     val type: String, val distanceM: Double?, val kcal: Double?, val hrAvg: Int?,
@@ -41,11 +42,12 @@ data class SyncData(
     val bloodPressure: List<BpSample> = emptyList(),
     val glucose: List<GlucoseSample> = emptyList(),
     val weight: List<WeightSample> = emptyList(),
+    val spo2: List<SpO2Sample> = emptyList(),
     val workouts: List<WorkoutItem> = emptyList(),
 ) {
     val rowCount: Int
         get() = steps.size + distanceM.size + activeKcal.size + floors.size + days.size + heartRate.size +
-            sleep.size + bloodPressure.size + glucose.size + weight.size + workouts.size
+            sleep.size + bloodPressure.size + glucose.size + weight.size + spo2.size + workouts.size
 
     /** Newest data timestamp per metric present in this chunk (epoch ms), used for the freshness list. */
     fun newestByMetric(): Map<Metric, Long> {
@@ -60,8 +62,9 @@ data class SyncData(
         put(Metric.BLOOD_PRESSURE, bloodPressure.maxOfOrNull { it.time.toEpochMilli() })
         put(Metric.GLUCOSE, glucose.maxOfOrNull { it.time.toEpochMilli() })
         put(Metric.WEIGHT, weight.maxOfOrNull { it.time.toEpochMilli() })
+        put(Metric.SPO2, spo2.maxOfOrNull { it.time.toEpochMilli() })
         put(Metric.WORKOUTS, workouts.maxOfOrNull { it.end.toEpochMilli() })
-        val fieldMetric = mapOf("restingHr" to Metric.RESTING_HR, "hrv" to Metric.HRV, "spo2" to Metric.SPO2,
+        val fieldMetric = mapOf("restingHr" to Metric.RESTING_HR, "hrv" to Metric.HRV,
             "vo2max" to Metric.VO2MAX, "weightKg" to Metric.WEIGHT, "bodyFatPct" to Metric.BODY_FAT)
         for (d in days) {
             val metric = fieldMetric[d.field] ?: continue

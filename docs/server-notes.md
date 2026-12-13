@@ -20,14 +20,18 @@ Android app does on top of it, for whoever maintains the server side.
 * `hourly.*`: output of `aggregateGroupByDuration(1 h)` per metric (steps, distanceM, activeKcal, floors). Buckets are
   aligned to the local hour; the offset is the bucket's `zoneOffset`. Zero buckets are not sent. The current partial
   hour is sent too and re-sent later with a larger value (server keeps the larger one, per contract).
-* `days[]`: `restingHr`, `hrv`, `spo2`, `bodyFatPct` = mean (rest/hrv/spo2) or latest (vo2max/bodyFat/weight) of the
+* `days[]`: `restingHr`, `hrv` = mean of the local day; `vo2max`, `bodyFatPct`, `weightKg` = latest value of the
   local day. `weightKg` is sent in `days` **and** as `samples.weight` (same values; idempotent).
 * `samples.heartRate`: one value per minute (mean of the raw samples; values outside 20..250 dropped).
+* `samples.spo2`: raw blood-oxygen samples (`percentage` 0–100), one entry per Health Connect `OxygenSaturationRecord`;
+  the server derives the daily `spo2_avg`/`spo2_min`.
 * `samples.sleep`: one entry per stage; stage ids map `1,7→awake 2→sleeping 3→out_of_bed 4→light 5→deep 6→rem else unknown`;
   a session without stages becomes one `sleeping` entry. Sessions overlapping the window are sent whole.
 * `samples.glucose`: `mgdl` plus `meal` (`general|fasting|before_meal|after_meal`, omitted when unknown).
-* `samples.workouts`: `type` is a readable name (`Running`, `Biking`, `StrengthTraining`, ...; `Other` if unknown).
-  `distanceM`, `kcal` and `hrAvg` come from a Health Connect aggregate over the session; omitted when not permitted/available.
+* `samples.workouts`: `type` is the session `title` when present (the original name, e.g. "CrossFit"), otherwise a
+  readable name derived from the exercise type (`Running`, `Biking`, `StrengthTraining`, ...; `Other` if unknown).
+  `distanceM`, `kcal` and `hrAvg` come from a Health Connect aggregate over the session (kcal prefers total over active
+  energy, with a raw-record fallback when the aggregate is empty); omitted when not permitted/available.
 * Blood pressure `pulse` and weight `fatPct` are not sent.
 
 ## Cursor and retries (client behaviour)

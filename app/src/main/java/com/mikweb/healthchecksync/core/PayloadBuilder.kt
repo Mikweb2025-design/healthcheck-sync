@@ -46,6 +46,9 @@ object PayloadBuilder {
         if (d.heartRate.isNotEmpty()) samples.put("heartRate", JSONArray(d.heartRate.sortedBy { it.time }.map {
             JSONObject().put("t", Iso.format(it.time, it.offset)).put("bpm", it.bpm)
         }))
+        if (d.spo2.isNotEmpty()) samples.put("spo2", JSONArray(d.spo2.sortedBy { it.time }.map {
+            JSONObject().put("t", Iso.format(it.time, it.offset)).put("percentage", round(it.percentage, 1))
+        }))
         if (d.sleep.isNotEmpty()) samples.put("sleep", JSONArray(d.sleep.sortedBy { it.start }.map {
             JSONObject().put("start", Iso.format(it.start, it.startOffset)).put("end", Iso.format(it.end, it.endOffset)).put("stage", it.stage)
         }))
