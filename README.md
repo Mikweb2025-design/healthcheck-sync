@@ -1,5 +1,9 @@
 # Health Check Sync
 
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=info%40daniele-michelin.com&currency_code=EUR&no_recurring=1)
+
+If this project helps you, you can support it with a **one-time donation** via PayPal (info@daniele-michelin.com). No subscription.
+
 Android companion app for the **Health Check** Nextcloud app. It reads your [Health Connect](https://developer.android.com/health-and-fitness/guides/health-connect) data with the official API and pushes it, by itself every few hours, to **your own Nextcloud** and nowhere else.
 
 Why an app: Health Connect's scheduled export only goes to Google Drive or Dropbox and its file format is undocumented. A small companion app that uses the public API is the robust way.
